@@ -1,0 +1,44 @@
+[Unit]
+Description=OpenClaw Gateway Service
+Documentation=https://docs.openclaw.ai/gateway
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/root
+Environment=HOME=/root
+Environment=PATH=/usr/local/bin:/usr/bin:/bin:/usr/local/sbin:/usr/sbin:/sbin
+Environment=NODE_COMPILE_CACHE=/var/tmp/openclaw-compile-cache
+Environment=OPENCLAW_NO_RESPAWN=1
+EnvironmentFile=-/root/.openclaw/.env
+
+ExecStart=/usr/bin/openclaw gateway
+ExecReload=/usr/bin/openclaw gateway restart
+
+# 自动重启
+Restart=always
+RestartSec=5
+
+# 日志
+StandardOutput=append:/var/log/openclaw-gateway.log
+StandardError=append:/var/log/openclaw-gateway.log
+
+# OOM 保护（降低被OOM Killer杀死的优先级）
+OOMScoreAdjust=-500
+
+# 安全加固
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectControlGroups=true
+ProtectKernelModules=true
+ProtectKernelTunables=true
+RestrictSUIDSGID=true
+
+# 资源限制
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target

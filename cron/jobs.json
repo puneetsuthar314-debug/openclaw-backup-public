@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "jobs": [
+    {
+      "id": "daily-skill-review-001",
+      "name": "每日技能审查与整理",
+      "enabled": true,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 3 * * *",
+        "tz": "Asia/Shanghai"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "运行脚本：python3 /root/.openclaw/workspace/scripts/daily-skill-review.py"
+      },
+      "delivery": {
+        "mode": "announce",
+        "to": "<YOUR_DINGTALK_STAFF_ID>",
+        "bestEffort": true
+      },
+      "state": {}
+    },
+    {
+      "id": "auto-backup-daily",
+      "name": "自动备份",
+      "enabled": true,
+      "schedule": {
+        "kind": "cron",
+        "expr": "15 3 * * *",
+        "tz": "Asia/Shanghai"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "运行脚本：python3 /root/.openclaw/workspace/scripts/auto-backup.py"
+      },
+      "delivery": {
+        "mode": "announce",
+        "to": "<YOUR_DINGTALK_STAFF_ID>",
+        "bestEffort": true
+      },
+      "state": {}
+    },
+    {
+      "id": "weekly-cleanup-sun",
+      "name": "每周清理",
+      "enabled": true,
+      "schedule": {
+        "kind": "cron",
+        "expr": "30 3 * * 0",
+        "tz": "Asia/Shanghai"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "运行脚本：python3 /root/.openclaw/workspace/scripts/weekly-cleanup.py"
+      },
+      "delivery": {
+        "mode": "announce",
+        "channel": "clawdbot-dingtalk",
+        "to": "<YOUR_DINGTALK_STAFF_ID>",
+        "bestEffort": true
+      },
+      "state": {}
+    }
+  ]
+}

@@ -1,0 +1,317 @@
+{
+  "meta": {
+    "lastTouchedVersion": "2026.3.7",
+    "lastTouchedAt": "2026-03-09T10:12:57.583Z"
+  },
+  "browser": {
+    "enabled": true,
+    "headless": true,
+    "noSandbox": true,
+    "defaultProfile": "clawd",
+    "profiles": {
+      "clawd": {
+        "cdpPort": 18800,
+        "color": "#FF4500"
+      }
+    },
+    "extraArgs": [
+      "--disable-gpu",
+      "--disable-software-rasterizer",
+      "--disable-dev-shm-usage",
+      "--no-zygote",
+      "--single-process",
+      "--disable-extensions",
+      "--disable-background-networking",
+      "--no-first-run"
+    ]
+  },
+  "models": {
+    "mode": "merge",
+    "providers": {
+      "dashscope": {
+        "baseUrl": "https://coding.dashscope.aliyuncs.com/v1",
+        "apiKey": "<YOUR_DASHSCOPE_API_KEY>",
+        "api": "openai-completions",
+        "models": [
+          {
+            "id": "qwen3.5-plus",
+            "name": "Qwen3.5 Plus",
+            "reasoning": true,
+            "input": [
+              "text",
+              "image"
+            ],
+            "contextWindow": 1000000,
+            "maxTokens": 65536,
+            "compat": {
+              "supportsDeveloperRole": false,
+              "supportsStrictMode": false,
+              "thinkingFormat": "qwen"
+            }
+          },
+          {
+            "id": "qwen3-max-2026-01-23",
+            "name": "Qwen3 Max Thinking",
+            "reasoning": true,
+            "contextWindow": 262144,
+            "maxTokens": 65536,
+            "compat": {
+              "supportsDeveloperRole": false,
+              "supportsStrictMode": false,
+              "thinkingFormat": "qwen"
+            }
+          },
+          {
+            "id": "qwen3-coder-next",
+            "name": "Qwen3 Coder Next",
+            "reasoning": false,
+            "contextWindow": 262144,
+            "maxTokens": 65536
+          },
+          {
+            "id": "MiniMax-M2.5",
+            "name": "MiniMax-M2.5",
+            "reasoning": true,
+            "contextWindow": 204800,
+            "maxTokens": 131072,
+            "compat": {
+              "supportsDeveloperRole": false,
+              "supportsStrictMode": false,
+              "thinkingFormat": "qwen"
+            }
+          },
+          {
+            "id": "qwen3-coder-plus",
+            "name": "Qwen3 Coder Plus",
+            "reasoning": false,
+            "contextWindow": 1000000,
+            "maxTokens": 65536
+          },
+          {
+            "id": "glm-5",
+            "name": "GLM-5",
+            "reasoning": true,
+            "contextWindow": 202752,
+            "maxTokens": 16384,
+            "compat": {
+              "supportsDeveloperRole": false,
+              "supportsStrictMode": false,
+              "thinkingFormat": "qwen"
+            }
+          },
+          {
+            "id": "glm-4.7",
+            "name": "GLM-4.7",
+            "reasoning": true,
+            "contextWindow": 169984,
+            "maxTokens": 16384,
+            "compat": {
+              "supportsDeveloperRole": false,
+              "supportsStrictMode": false,
+              "thinkingFormat": "qwen"
+            }
+          },
+          {
+            "id": "kimi-k2.5",
+            "name": "Kimi K2.5",
+            "reasoning": true,
+            "input": [
+              "text",
+              "image"
+            ],
+            "contextWindow": 262144,
+            "maxTokens": 262144,
+            "compat": {
+              "supportsDeveloperRole": false,
+              "supportsStrictMode": false,
+              "thinkingFormat": "qwen"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "agents": {
+    "defaults": {
+      "model": {
+        "primary": "dashscope/qwen3.5-plus"
+      },
+      "models": {
+        "dashscope/qwen3.5-plus": {
+          "alias": "默认"
+        },
+        "dashscope/qwen3-max-2026-01-23": {
+          "alias": "max"
+        },
+        "dashscope/qwen3-coder-next": {
+          "alias": "coder-next"
+        },
+        "dashscope/qwen3-coder-plus": {
+          "alias": "coder"
+        },
+        "dashscope/MiniMax-M2.5": {
+          "alias": "minimax"
+        },
+        "dashscope/glm-5": {
+          "alias": "glm5"
+        },
+        "dashscope/glm-4.7": {
+          "alias": "glm4"
+        },
+        "dashscope/kimi-k2.5": {
+          "alias": "kimi"
+        }
+      },
+      "compaction": {
+        "mode": "safeguard",
+        "reserveTokensFloor": 20000,
+        "memoryFlush": {
+          "enabled": true,
+          "softThresholdTokens": 4000,
+          "systemPrompt": "会话即将压缩。请立即将重要的持久记忆保存到文件中。",
+          "prompt": "将本次会话中所有重要的决策、发现、经验教训写入 memory/YYYY-MM-DD.md 文件（用实际日期替换 YYYY-MM-DD）；如果没有需要保存的内容，回复 NO_REPLY。"
+        },
+        "postCompactionSections": [
+          "会话启动流程",
+          "安全红线",
+          "智能模型路由",
+          "错误处理"
+        ]
+      },
+      "imageModel": "dashscope/kimi-k2.5",
+      "subagents": {
+        "model": "dashscope/qwen3-coder-plus"
+      },
+      "memorySearch": {
+        "provider": "openai",
+        "remote": {
+          "apiKey": "<YOUR_BAILIAN_API_KEY>",
+          "baseUrl": "https://dashscope.aliyuncs.com/compatible-mode/v1"
+        },
+        "model": "text-embedding-v3"
+      }
+    },
+    "list": [
+      {
+        "id": "main",
+        "name": "丫丫-主控",
+        "default": true,
+        "workspace": "~/.openclaw/workspace",
+        "model": {
+          "primary": "dashscope/qwen3.5-plus"
+        }
+      },
+      {
+        "id": "coding",
+        "name": "丫丫-编码",
+        "workspace": "~/.openclaw/workspace-coding",
+        "model": {
+          "primary": "dashscope/qwen3-coder-plus"
+        }
+      },
+      {
+        "id": "researcher",
+        "name": "丫丫-研究",
+        "workspace": "~/.openclaw/workspace-researcher",
+        "model": {
+          "primary": "dashscope/qwen3-max-2026-01-23"
+        }
+      }
+    ]
+  },
+  "tools": {
+    "profile": "full",
+    "web": {
+      "search": {
+        "enabled": false,
+        "provider": "kimi",
+        "maxResults": 10,
+        "timeoutSeconds": 30,
+        "cacheTtlMinutes": 30
+      },
+      "fetch": {
+        "enabled": true,
+        "maxChars": 80000,
+        "maxCharsCap": 80000,
+        "timeoutSeconds": 30,
+        "cacheTtlMinutes": 30,
+        "maxRedirects": 5,
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+      }
+    }
+  },
+  "commands": {
+    "native": "auto",
+    "nativeSkills": "auto",
+    "restart": true,
+    "ownerDisplay": "raw"
+  },
+  "channels": {
+    "clawdbot-dingtalk": {
+      "enabled": true,
+      "clientId": "<YOUR_DINGTALK_CLIENT_ID>",
+      "clientSecret": "<YOUR_DINGTALK_CLIENT_SECRET>",
+      "replyMode": "markdown",
+      "aliyunMcp": {
+        "timeoutSeconds": 120,
+        "tools": {
+          "webSearch": {
+            "enabled": true
+          },
+          "codeInterpreter": {
+            "enabled": true
+          },
+          "webParser": {
+            "enabled": true
+          },
+          "wan26Media": {
+            "enabled": true,
+            "autoSendToDingtalk": true
+          }
+        },
+        "apiKey": "<YOUR_BAILIAN_API_KEY>"
+      }
+    }
+  },
+  "gateway": {
+    "port": 18789,
+    "mode": "local",
+    "bind": "loopback",
+    "auth": {
+      "mode": "token",
+      "token": "<YOUR_GATEWAY_TOKEN>"
+    },
+    "http": {
+      "endpoints": {
+        "chatCompletions": {
+          "enabled": true
+        },
+        "responses": {
+          "enabled": true
+        }
+      }
+    }
+  },
+  "plugins": {
+    "allow": [
+      "clawdbot-dingtalk",
+      "memory-core"
+    ],
+    "load": {
+      "paths": [
+        "/usr/lib/node_modules/clawdbot-dingtalk"
+      ]
+    },
+    "entries": {
+      "clawdbot-dingtalk": {
+        "enabled": true
+      },
+      "memory-core": {
+        "enabled": true
+      }
+    },
+    "slots": {
+      "memory": "memory-core"
+    }
+  }
+}
